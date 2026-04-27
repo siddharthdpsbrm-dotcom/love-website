@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff4d6d,#ff758f,#ff8fa3);
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+}
+
+/* 💖 Floating Hearts */
+.hearts span{
+    position:absolute;
+    bottom:-50px;
+    font-size:28px;
+    color:#ffb3d9;
+    text-shadow:0 0 20px #ff66b2;
+    animation:rise 6s linear infinite;
+}
+@keyframes rise{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* 🌸 MAIN BOX */
+.box{
+    background:rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    width:380px;
+    box-shadow:0 0 30px rgba(255,255,255,0.7);
+    animation:fadeIn 1s ease;
+}
+
+/* ✨ FADE */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* 💬 QUESTION */
+h2{
+    font-family:'Dancing Script',cursive;
+    color:#ff2e63;
+    min-height:60px;
+}
+
+/* 📝 INPUT */
+textarea{
+    width:100%;
+    height:90px;
+    border-radius:12px;
+    border:none;
+    padding:10px;
+    font-size:14px;
+    outline:none;
+    transition:0.3s;
+}
+textarea:focus{
+    box-shadow:0 0 10px pink;
+}
+
+/* ❤️ BUTTON */
+button{
+    margin-top:15px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 10px white;
+}
+
+/* 📊 PROGRESS BAR */
+.progress{
+    height:6px;
+    background:#ffd6e0;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#ff2e63;
+    border-radius:10px;
+    transition:0.5s;
+}
+
+/* 💖 FINAL */
+#final{
+    display:none;
+    animation:fadeIn 1.5s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="box" id="gameBox">
+
+<div class="progress">
+    <div class="progress-bar" id="bar"></div>
+</div>
+
+<h2 id="question"></h2>
+
+<textarea id="answer" placeholder="Write your answer here... 💌"></textarea>
+
+<button onclick="nextQuestion()">Next ❤️</button>
+
+</div>
+
+<div id="final" class="box">
+    <h2>💖 I promise you Anushka... 💖</h2>
+    <p style="font-size:18px;">
+        I will always be there for you...<br>
+        Everytime... and everyday...<br>
+        no matter what... ❤️
+    </p>
+
+    <a href="page2.html"><button>⬅️ Back</button></a>
+<a href="page4.html"><button>Next ❤️</button></a>
+</div>
+
+<script>
+
+/* 💖 HEARTS */
+setInterval(()=>{
+    let h=document.createElement("span");
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"%";
+    document.getElementById("hearts").appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},250);
+
+/* QUESTIONS */
+let questions=[
+"What do you want the most from me...? 💭",
+"Why do you think I am different from others...? ✨",
+"What do you want me to do for you...? 💖",
+"What is something I can say or give you everyday...? 🌸",
+"What do you like the most about yourself...? 😊",
+"What's your best memory with me in these 2 months...? 🥺",
+"Say something you wanted to tell me but couldn't... 💌"
+];
+
+let index=0;
+let qElement=document.getElementById("question");
+
+/* ✨ TYPEWRITER EFFECT */
+function typeText(text){
+    qElement.innerHTML="";
+    let i=0;
+    let interval=setInterval(()=>{
+        qElement.innerHTML+=text[i];
+        i++;
+        if(i>=text.length) clearInterval(interval);
+    },30);
+}
+
+typeText(questions[index]);
+
+function nextQuestion(){
+
+    let ans=document.getElementById("answer").value;
+
+    if(ans.trim()===""){
+        alert("Answer it na ❤️");
+        return;
+    }
+
+    document.getElementById("answer").value="";
+
+    index++;
+
+    /* progress bar */
+    document.getElementById("bar").style.width=((index/questions.length)*100)+"%";
+
+    if(index<questions.length){
+        typeText(questions[index]);
+    }else{
+        document.getElementById("gameBox").style.display="none";
+        document.getElementById("final").style.display="block";
+    }
+}
+
+/* NEXT PAGE */
+function goNext(){
+    window.location.href="page4.html";
+}
+</script>
+
+</body>
+</html>

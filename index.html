@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<!-- CUTE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: linear-gradient(135deg,#e60039,#ff1e4d,#ff4d6d);
+    font-family: 'Pacifico', cursive;
+    overflow:hidden;
+}
+
+/* FLOATING HEARTS */
+.heart{
+    position:absolute;
+    color:#ffb3c6;
+    animation: float 3s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:0;}
+    100%{transform:translateY(-10vh);opacity:1;}
+}
+
+/* BOX */
+.box{
+    background:#ffe5ec;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(255,255,255,0.4);
+    width:320px;
+}
+
+button{
+    padding:10px 25px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    font-family: 'Pacifico', cursive;
+}
+
+/* SCANNER */
+#scanner{
+    display:none;
+    text-align:center;
+}
+
+.circle{
+    width:240px;
+    height:240px;
+    border:3px solid white;
+    border-radius:50%;
+    position:relative;
+    margin:auto;
+}
+
+.circle::after{
+    content:"";
+    position:absolute;
+    width:190px;
+    height:190px;
+    border:2px solid white;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* RADAR LINE */
+.line{
+    position:absolute;
+    width:120px;
+    height:2px;
+    background:white;
+    top:50%;
+    left:50%;
+    transform-origin:left;
+    animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* CENTER HEART */
+.centerHeart{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90px;
+    height:90px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+}
+
+/* RESULT */
+#result{
+    display:none;
+    background:#ffe5ec;
+    padding:25px;
+    border-radius:25px;
+    margin-top:20px;
+    text-align:center;
+    box-shadow:0 0 25px pink;
+    width:300px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEARTS -->
+<script>
+for(let i=0;i<30;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=(15+Math.random()*20)+"px";
+    h.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+<!-- FIRST SCREEN -->
+<div class="box" id="box">
+    <h3>💖✨❤️</h3>
+    <p>Hope my love is seeing this... 💕🥺</p>
+    <p>Don't scroll it too fast... 😚</p>
+    <p>I made this only for you 💖✨</p>
+    <button onclick="start()">Start →</button>
+</div>
+
+<!-- SCANNER -->
+<div id="scanner">
+    <div class="circle">
+        <div class="line"></div>
+        <div class="centerHeart">❤️</div>
+    </div>
+    <p id="scanText" style="margin-top:20px;color:white;font-size:20px;">
+        Measuring cuteness...
+    </p>
+</div>
+
+<!-- RESULT -->
+<div id="result">
+    <h3>💘 Love Report 💘</h3>
+    <p>💖 Item: You 😚</p>
+    <p>😍 Cuteness: Unlimited</p>
+    <p>😊 Blushing: Purely</p>
+    <p>🍭 Sweetness: Overload</p>
+    <p>💞 Vibe: Perfect & Lovely</p>
+    <h4>❤️ Total: 100% Lovely ❤️</h4>
+    <a href="page2.html"><button>Next ❤️</button></a>
+</div>
+
+<script>
+function start(){
+    document.getElementById("box").style.display="none";
+    document.getElementById("scanner").style.display="block";
+
+    let texts=[
+        "Measuring cuteness...",
+        "Measuring sweetness...",
+        "Measuring blushness..."
+    ];
+
+    let i=0;
+
+    let interval=setInterval(()=>{
+        document.getElementById("scanText").innerText=texts[i];
+        i++;
+        if(i===texts.length){
+            clearInterval(interval);
+        }
+    },2000);
+
+    setTimeout(()=>{
+        document.getElementById("scanner").style.display="none";
+        document.getElementById("result").style.display="block";
+    },6000);
+}
+</script>
+
+</body>
+</html>

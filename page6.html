@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Us ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background: radial-gradient(circle at top,#0a0014,#000);
+  font-family:'Poppins',sans-serif;
+  color:white;
+}
+
+/* CENTER */
+.container{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* TEXT */
+.text{
+  font-size:30px;
+  max-width:700px;
+  line-height:1.8;
+  opacity:0;
+  transform:scale(0.8);
+  filter:blur(10px);
+  transition:1s;
+}
+
+.show{
+  opacity:1;
+  transform:scale(1);
+  filter:blur(0);
+}
+
+.name{
+  font-family:'Great Vibes',cursive;
+  font-size:65px;
+}
+
+/* REAL COLORFUL LETTERS */
+.colorText span{
+  background:linear-gradient(45deg,#ff4d6d,#ff9a9e,#ffd6e0,#ffffff,#ff4d6d);
+  background-size:300%;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:gradientMove 3s infinite linear;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0%;}
+  100%{background-position:200%;}
+}
+
+/* BUTTONS */
+.btns{
+  display:none;
+  margin-top:30px;
+}
+
+button{
+  padding:14px 30px;
+  border:none;
+  border-radius:40px;
+  margin:10px;
+  background:linear-gradient(45deg,#ff4d6d,#ff9a9e);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* IMAGES */
+.images{
+  display:none;
+  margin-top:40px;
+  align-items:center;
+  gap:40px;
+}
+
+.imgBox{
+  width:220px;
+  height:280px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 0 50px #ff4d6d;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{box-shadow:0 0 30px #ff4d6d;}
+  to{box-shadow:0 0 100px #ff4d6d;}
+}
+
+.imgBox img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.line{
+  width:80px;
+  height:3px;
+  background:#ff4d6d;
+}
+
+/* FINAL TEXT */
+.finalText{
+  margin-top:25px;
+  font-size:26px;
+  opacity:0;
+  transition:1s;
+}
+
+/* BIG HEART */
+.bigHeart{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  font-size:320px;
+  opacity:0.08;
+  transition:0.7s;
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:rise linear infinite;
+}
+
+@keyframes rise{
+  to{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="bigHeart" class="bigHeart">❤️</div>
+
+<audio id="music">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<div id="text" class="text"></div>
+
+<div class="btns" id="btns">
+  <button onclick="yes()">YES ❤️</button>
+  <button onclick="yes()">ALWAYS 💖</button>
+</div>
+
+<div class="images" id="images">
+  <div class="imgBox"><img src="me.jpg"></div>
+  <div class="line"></div>
+  <div class="imgBox"><img src="her.jpg"></div>
+</div>
+
+<div id="final" class="finalText"></div>
+<a href="page5.html"><button>⬅️ Back</button></a>
+</div>
+
+<script>
+
+/* COLOR LETTER FUNCTION */
+function colorText(text){
+  return '<span class="colorText">' +
+    text.split('').map(l=>`<span>${l}</span>`).join('') +
+  '</span>';
+}
+
+/* PERFECT TIMING */
+let lines = [
+{t:2000, text:"So… you stayed till the end ❤️"},
+{t:6000, text:"That means… this meant something…"},
+{t:10000, text:"Anushka…", name:true},
+{t:14000, text:"These moments with you…"},
+{t:18000, text:"They became something I never expected…"},
+{t:22000, text:"But now… I wouldn’t change it…"},
+{t:26000, text:"You were just you…"},
+{t:30000, text:"And that became my favorite thing ❤️"},
+{t:34000, text:"I don’t know the future…"},
+{t:38000, text:"But I want you in it…"},
+{t:42000, text:"So tell me… will you stay? ❤️", btn:true}
+];
+
+let textBox=document.getElementById("text");
+
+lines.forEach(line=>{
+  setTimeout(()=>{
+    textBox.classList.remove("show");
+
+    setTimeout(()=>{
+      textBox.innerHTML=colorText(line.text);
+      textBox.classList.add("show");
+
+      if(line.name) textBox.classList.add("name");
+      else textBox.classList.remove("name");
+
+      if(line.btn){
+        document.getElementById("btns").style.display="block";
+      }
+
+    },300);
+
+  },line.t);
+});
+
+/* BUTTON CLICK */
+function yes(){
+
+  document.getElementById("btns").style.display="none";
+  textBox.style.opacity="0";
+
+  if(navigator.vibrate){
+    navigator.vibrate([200,100,200]);
+  }
+
+  let bh=document.getElementById("bigHeart");
+  bh.style.transform="translate(-50%,-50%) scale(1)";
+
+  let img=document.getElementById("images");
+  img.style.display="flex";
+
+  /* EPIC HEART EXPLOSION 💥 */
+  for(let i=0;i<100;i++){
+    let h=document.createElement("div");
+    h.innerHTML="💖";
+    h.style.position="absolute";
+
+    let angle=Math.random()*360;
+    let dist=200+Math.random()*300;
+
+    h.style.left="50%";
+    h.style.top="50%";
+    h.style.transform=`translate(-50%,-50%) rotate(${angle}deg) translateY(-${dist}px)`;
+    h.style.transition="1.5s ease-out";
+    h.style.fontSize=(20+Math.random()*40)+"px";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.style.opacity="0",1200);
+    setTimeout(()=>h.remove(),2000);
+  }
+
+  setTimeout(()=>{
+    let final=document.getElementById("final");
+    final.innerHTML=colorText("Let’s be together forever and be each other's hearts ❤️");
+    final.style.opacity=1;
+  },2000);
+}
+
+/* MUSIC */
+window.onload=()=>{
+  let m=document.getElementById("music");
+  m.play().catch(()=>{
+    document.body.addEventListener("click",()=>m.play(),{once:true});
+  });
+};
+
+/* BACKGROUND FLOATING HEARTS */
+for(let i=0;i<50;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDuration=(4+Math.random()*4)+"s";
+ document.body.appendChild(h);
+}
+
+</script>
+
+</body>
+</html>

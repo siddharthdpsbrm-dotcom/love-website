@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Journey ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow-x:hidden;
+}
+*{
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:#ff4d6d;
+  font-size:18px;
+  animation:float 6s linear infinite, glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-100vh);
+    opacity:0;
+  }
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 5px #ff4d6d; }
+  to{ text-shadow:0 0 20px #ff1a4d, 0 0 30px #ff4d6d; }
+}
+.envelope.open{
+  box-shadow:0 0 25px #ff4d6d, 0 0 50px #ff758c;
+  transform:scale(1.05);
+}
+ 
+/* Screen */
+.screen{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Envelope */
+.envelope{
+  width:300px;
+  height:180px;
+  position:relative;
+  cursor:pointer;
+}
+.envelope-body{
+  background:#ff4d6d;
+  width:100%;
+  height:100%;
+  border-radius:10px;
+}
+.envelope-flap{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff758c;
+  clip-path: polygon(0 0, 100% 0, 50% 50%);
+  transform-origin: top;
+  transition:0.5s;
+}
+.envelope.open .envelope-flap{
+  transform:rotateX(180deg);
+}
+.cursor{
+  display:inline-block;
+  margin-left:2px;
+  animation:blink 1s infinite;
+}
+@keyframes blink{
+  0%,50%,100%{opacity:1;}
+  25%,75%{opacity:0;}
+}
+/* Letter */
+.letter{
+  display:none;
+  opacity:0;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  padding:20px;
+  overflow-y:auto;
+  z-index:999;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3,#ff4d6d);
+  color:white;
+letter-spacing: 1px;
+animation: fadeIn 0.6s ease;
+}
+
+.letter.show{
+  display:block;
+  opacity:1;
+}
+.letter h2{
+  color:white;
+}
+
+/* typing */
+#typedText{
+  font-family: 'Dancing Script', cursive;
+  font-size:20px;
+  line-height:1.8;
+  color:white;
+}
+#fullText{
+  max-width:600px;
+  width:100%;
+  font-size:18px;
+  line-height:1.8;
+}
+/* button */
+.next{
+  margin:30px auto;
+  display:block;
+  padding:12px 30px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+}
+
+/* cards */
+.card{
+  perspective:1000px;
+  height:140px;
+  cursor:pointer;
+}
+.card{
+  transition:0.2s;
+}
+.card:active{
+  transform:scale(0.95);
+}
+.card-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transition:transform 0.6s;
+  transform-style:preserve-3d;
+}
+.full{
+  backdrop-filter: blur(8px);
+}
+.card.flip .card-inner{
+  transform:rotateY(180deg);
+}
+.center{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.cards{
+  display:none;
+  padding:15px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.card-front, .card-back{
+  background: linear-gradient(135deg,#fff,#ffe6f0);
+  color:#ff4d6d;
+  padding:12px;
+  font-size:15px;
+  font-family:'Dancing Script', cursive;
+  transform:rotateY(180deg);
+  overflow:auto;
+}
+
+#fullText{
+  max-width:700px;
+  width:100%;
+  font-family: 'Dancing Script', cursive;
+  font-size:20px;
+  line-height:1.8;
+}
+.card.flip{
+  transform:scale(1.05);
+  box-shadow:0 0 20px #ff4d6d;
+}
+.full{
+  transition: all 0.3s ease;
+}
+ 
+.card{
+  min-height:160px;
+}
+
+.card-front{
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+  font-size:20px;
+}
+
+.card-back{
+  background:#fff;
+  color:#333;
+  padding:12px;
+  font-size:14px;
+  transform:rotateY(180deg);
+  overflow:auto;
+}
+
+  .card-back{
+  scrollbar-width: none;
+}
+.card-back::-webkit-scrollbar{
+  display:none;
+}
+.card:hover{
+  box-shadow:0 0 15px #ff4d6d, 0 0 25px #ff758c;
+}
+.envelope{
+  transition:0.3s;
+}
+
+.envelope:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 20px #ff4d6d;
+}
+
+/* full view */
+.full{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3,#ff4d6d);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+  font-size:20px;
+  color:white;
+  z-index:99999;
+  overflow-y:auto;
+  animation: fadeIn 0.4s ease;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+@keyframes fadeIn{
+  from{ opacity:0; transform:scale(0.95); }
+  to{ opacity:1; transform:scale(1); }
+}
+.back{
+  position:absolute;
+  top:20px;
+  left:20px;
+  font-size:18px;
+}
+
+/* mobile */
+@media(max-width:600px){
+  .grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<15;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDuration=(5+Math.random()*4)+"s";
+ document.body.appendChild(h);
+}
+</script>
+
+<!-- SCREEN 1 -->
+
+<div class="center" id="screen1">
+  <div class="envelope" onclick="openLetter()">
+    <div class="envelope-body"></div>
+    <div class="envelope-flap"></div>
+    <span style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:24px;">💌</span>
+  </div>
+</div>
+
+<!-- LETTER -->
+<div class="letter" id="letter">
+  <h2>Anushka 💖</h2>
+  <div id="typedText"></div>
+  <button class="next" onclick="openCards()">Next ❤️</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="cards" id="cards" style="display:none;">
+  <div class="grid">
+
+    <!-- CARD 1 -->
+  <div class="card" onclick="handleCardClick(this)">
+
+      <div class="card-inner">
+        <div class="card-front">❤️</div>
+        <div class="card-back">
+          Hey Anushka,
+I don’t even know how to put this into words… but I’ll try, because you deserve to know what you mean to me.
+From the moment you came into my life, everything just started feeling… better. Brighter. Softer.
+You’re not just someone I love… you’re the feeling I never want to lose. You’re my peace in chaos, my smile without a reason, and the most beautiful part of my every day.
+Being with you feels like home… like no matter where I am, if I have you, I have everything.
+I may not always say it perfectly, but my heart knows one thing for sure…
+it chose you, and it will always choose you.
+You’re not just special, Anushka…
+you’re my everything. ❤️
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+<div class="card" onclick="handleCardClick(this)">
+
+      <div class="card-inner">
+        <div class="card-front">✨</div>
+        <div class="card-back">
+          I’m just a musician…
+but somehow, my heart found its rhythm in you.
+And you… my beautiful dancer…
+turned every moment of my life into something magical.
+Together, we’re not just love…
+we’re a melody that no one else can recreate. 🎶💃
+And to be honest the day u call me the musician that day I get to know and value myself that what I can do and who I am ...and thanks to always be real to me...and u r my only safe zone whom I can share everything...💝💗✨😉😚🧿🤞✨
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+   <div class="card" onclick="handleCardClick(this)">
+
+      <div class="card-inner">
+        <div class="card-front">💕</div>
+        <div class="card-back">
+          You know what’s funny?
+I never planned to fall for you…
+but now I can’t even imagine a day without you.
+Your smile is my favorite notification,
+your voice is my favorite song,
+and your love… is my favorite place to be. 🥺❤️   
+        </div>
+      </div>
+    </div>
+
+      <!-- CARD 4 -->
+  <div class="card" onclick="handleCardClick(this)">
+
+      <div class="card-inner">
+        <div class="card-front">💕</div>
+        <div class="card-back">
+       U know anushka....
+When I look back at our journey… it doesn’t feel like just memories, it feels like a beautiful story that I never want to end.
+From the very beginning to now, every moment with you has added a different kind of happiness to my life… the kind I never knew I was missing before you came.
+You didn’t just become a part of my life… you changed the way I smile, the way I feel, the way I see everything.
+With you, even the simplest moments become special… talking to you, laughing with you, just having you there—it all means more than anything else to me.
+Our journey isn’t perfect, but that’s what makes it ours… real, beautiful, and full of love that keeps growing every single day.
+And honestly, the best part of all this…
+is knowing that all my happiness somehow leads back to you.
+You’re not just my love, Anushka…
+you’re my happiest place, my favorite chapter, and the most beautiful journey I’ve ever been on. ❤️
+  
+        </div>
+      </div>
+    </div>
+
+   <!-- CARD 5-->
+    <div class="card" onclick="handleCardClick(this)">
+      <div class="card-inner">
+        <div class="card-front">💕</div>
+        <div class="card-back">
+          You are my everything ❤️✨
+Sometimes I just sit
+and think about you,
+and I feel so much love
+that I can't explain.
+You make my heart feel full,
+like nothing is missing anymore.
+When I feel tired or sad,
+You make me calm
+Just by being there.
+When life feels empty,
+You bring light back into it.
+With you, I feel complete.
+You are not just my love...
+You are my whole world 😚💝💞
+        </div>
+      </div>
+    </div>
+
+ <!-- CARD 6 -->
+   <div class="card" onclick="handleCardClick(this)">
+      <div class="card-inner">
+        <div class="card-front">💕</div>
+        <div class="card-back">
+          Hey my Lotte Choco Pie..
+I give you 5 Star for always taking care of me.
+I don't need any KitKat break from you.
+You are the most precious GEMS of my life.
+My only Dark Fantasy is to be with you always.
+You are the reason for my Good Day happiness.
+You are the Dairy Milk that makes my life sweet.
+You make my heart Fuse everytime I see you
+        </div>
+      </div>
+    </div>
+
+<!-- CARD 7 -->
+   <div class="card" onclick="handleCardClick(this)">
+
+      <div class="card-inner">
+        <div class="card-front">💕</div>
+        <div class="card-back">
+          In every version of my life, I'll be
+
+Lost in your eyes, forever and Of all the choices I'll choose You. It's my Vow to your soul because my Every heartbeat whispers your name.
+
+You're my calm, my chaos, And Only you turn ordinary days into magic. Until forever, I'll keep loving you. 
+        </div>
+      </div>
+    </div>
+</div> <!-- grid ends -->
+
+<button class="next" onclick="finalSurprise()">Final Surprise 💋</button>
+<a href="page3.html"><button>⬅️ Back</button></a>
+<a href="page5.html"><button>Next ❤️</button></a>
+</div> <!-- cards ends -->
+
+<!-- FULL VIEW -->
+<div class="full" id="full" onclick="closeFull()">
+  <div class="back" onclick="closeFull()">❌ Close</div>
+  <div id="fullText" onclick="event.stopPropagation()"></div>
+</div>
+<script>
+
+/* TYPE TEXT HERE ONLY */
+let text = `Anushka....💖
+First of all...Thanks a lot...for being mine...and always help me in my bad ..😉✨
+And to be honest these two months with you fly very fast ...I literally didn't believe that today ...we completed our 2 months together ...These two months were one of the most beautiful part of my life...cuz..it was with u..and today I am not only glad to have u in my life ..but also has a feeling of successful...cuz..I like u since 6th class and today...we are together...and I never want to be away from u...in these 2 months I was the happiest person...( No matter ...many of the sorts happen but there were u ..to understand me...and to support. 🧿✨💗💝)
+U know if there was even no gravity in earth no...then also I would have fallen in love with u...😚and anushka...u r my forever ...and my first priority...in my life from now..and I promise...idk that what would happen in future but I would never leave u ...and would always be there for u ...no matter how worse the situation is...
+And I remeber some of the most beautiful days of my life...and that I would remember forever...and I can never forget...:
+10th February,2026...the day we finally met and I finally gave u the ring....and literally in that day I was the most happiest person in this universe....and that is the day from where our story started...✨💞
+14th Feburary,2026..
+The first time u message me ...( Online)..and ofc that day was the valentine's day but I wasn't available that day so I couldn't message u all the same....
+17th February,2026...
+This is the date /day when our conversation started...the day when my happiness was in the next level...the day from where we started to knowing each other...and started to being each other's...the day u started being mine...
+27th February,2026..
+That is the date ...I could never ever forget..that day I was literally one of the most happiest person in this universe...that day I said u a thing..and then I first time said I love uuu...to you..and you replied to me as ...ofc..I lovee uu too..and that day..I was literally bit out of the mind but of the world..on that day ik how much strength and courage I have collected to say u 143 and....now ..we I am fully a open book..I can say u wheather I can..and ik u would forever be there to listen to me...
+That day I found my love which was nine other than u..anushka..and that day I get to know...that this is atlast the result of my 2 years of hardwork and prayers..that I found u..and u r not only perfect u r the most beautiful girl in this world for me..u r not only  a gf for me..u r my everything and u r my only moon...whom I can never lose...nor I want to lose...and I just want to be with u forever ♾️🧿...
+And let me say u my secret..:
+I not only fall in love with u...I just want u to be mine..at first when I get to listen that u too have a crush on me..literally that day..I was very very happy...cuz..I have already chose u to be mine...from the day itself when I saw u ..and when I saw u r personalities and qualities...and when after that in 6th only I just say many things Abt u to aradhya to say to u..but she didn't and then everything gone in a mess...so then after in 7th when I get to know that u r till now having a crush on me..atlast I said yess..( ofc I want to say yess from a long time but cuz of that aradhya everything gone in a mess..) And..I promise..u i would always be there for u..no matter how worse the day goes of mine or urs..I would always be there..💗💞😚🤞🧿
+30th March..2026
+The day u give me the most precious gift of my life...that bracelet...and that too u gave..I am saying u...literally it always remeber me of uuu...and to be honest thanks u a lot for giving me that..u know one thingh..sometimes I may be angry and frustrated for some reasons but whenever I see that bracelet in my hand ...it always remember me of u..and then I just calm down..so...ik..that what had happen in 7th April..but I promise..u ..it would not be repeated..and always sry and thankful..to u all the same cuz of that bracelet...🧿🤞✨💝.
+
+And Anushka...
+no matter how many days pass,
+no matter what happens...
+
+just remember one thing—
+
+...I am always yours. ❤️✨💕`;
+
+
+let index = 0;
+
+
+function openLetter(){
+  navigator.vibrate(50); // 👈 ADD HERE
+
+  let env = document.querySelector(".envelope");
+  if(!env) return;
+  env.classList.add("open");
+
+  // Floating hearts burst
+  for(let i=0;i<12;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.animationDuration=(4+Math.random()*3)+"s";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),7000);
+  }
+
+  // Delay before opening letter
+  setTimeout(() => {
+
+    document.getElementById("screen1").style.display="none";
+
+    let letter = document.getElementById("letter");
+    letter.style.display = "block";
+
+    setTimeout(()=>{
+      letter.classList.add("show");
+    },50);
+
+    document.getElementById("typedText").innerHTML = "";
+    index = 0;
+
+    typeText();
+
+  }, 500);
+}
+function typeText(){
+  let el = document.getElementById("typedText");
+  if(index < text.length){
+    el.innerHTML = text.substring(0, index) + "<span class='cursor'>|</span>";
+    index++;
+    setTimeout(typeText,17);
+     setTimeout(typeText, Math.random() * 15 + 10)
+   
+  } else {
+    el.innerHTML = text;
+  }
+}
+
+function openCards(){
+  document.getElementById("letter").style.display = "none";
+  document.getElementById("cards").style.display = "block";
+}
+
+function handleCardClick(card){
+  navigator.vibrate(30); // 👈 ADD HERE
+
+  if(card.classList.contains("flip")) return;
+
+  document.querySelectorAll(".card").forEach(c=>{
+    c.classList.remove("flip");
+  });
+
+  card.classList.add("flip");
+
+  setTimeout(() => {
+    openFull(card.querySelector(".card-back").innerHTML);
+  }, 400);
+}
+function finalSurprise(){
+  navigator.vibrate([100, 50, 100]); // 👈 vibration pattern
+
+  let code = prompt("it my moon's birth date... and world's most beautiful girl is born on that day ...hope so u guessed it right madam jiii...");
+  
+
+  if(code){
+    let cleanCode = code.replace(/\D/g, "");
+
+    if(cleanCode === "30102013"){
+      alert("Correct 💖");
+      setTimeout(()=>{
+        window.location.href = "page6.html";
+      }, 500);
+    } else {
+      alert("Wrong code 😝");
+    }
+  }
+}
+
+function openFull(txt){
+  let full = document.getElementById("full");
+  let textBox = document.getElementById("fullText");
+
+  textBox.innerHTML = txt;
+  full.style.display="flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeFull(){
+  document.getElementById("full").style.display="none";
+  document.body.style.overflow = "auto";
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.classList.remove("flip");
+  });
+}
+
+
+window.openLetter = openLetter;
+window.openCards = openCards;
+window.handleCardClick = handleCardClick;
+window.finalSurprise = finalSurprise;
+window.closeFull = closeFull;
+</script>
+
+</body>
+</html>

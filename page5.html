@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just Us ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background: radial-gradient(circle at top,#ff758c,#ff4d6d,#1a001a);
+  color:white;
+}
+
+/* 🎬 CINEMATIC CAMERA */
+.container{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation: cinematicZoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes cinematicZoom{
+  from{ transform:scale(1); }
+  to{ transform:scale(1.05); }
+}
+
+/* 🎯 SOFT BLUR */
+body::after{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  backdrop-filter: blur(2px);
+  pointer-events:none;
+}
+
+/* TITLE */
+.title{
+  font-family:'Great Vibes',cursive;
+  font-size:50px;
+  margin-bottom:10px;
+  animation:fadeDown 1.5s ease;
+}
+
+/* IMAGES */
+.images{
+  display:flex;
+  align-items:center;
+  gap:40px;
+  margin:20px 0;
+  position:relative;
+  animation:comeCloser 6s ease forwards;
+}
+
+@keyframes comeCloser{
+  from{ gap:40px; }
+  to{ gap:10px; }
+}
+
+/* ✨ GLOW BG */
+.images::before{
+  content:'';
+  position:absolute;
+  width:260px;
+  height:200px;
+  background: radial-gradient(circle, rgba(255,77,109,0.4), transparent);
+  filter: blur(50px);
+  z-index:0;
+}
+
+/* PARTICLES */
+.particlesBox{
+  position:absolute;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+
+/* IMAGE */
+.imgBox{
+  width:140px;
+  height:180px;
+  border-radius:20px;
+  overflow:hidden;
+  z-index:2;
+  box-shadow:0 0 20px #ff4d6d;
+  animation: float 4s ease-in-out infinite,
+             glowPulse 2s infinite alternate,
+             heartbeat 1.5s infinite;
+}
+
+.imgBox img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* GLOW */
+@keyframes glowPulse{
+  from{box-shadow:0 0 20px #ff4d6d;}
+  to{box-shadow:0 0 40px #ff4d6d,0 0 80px #ff4d6d;}
+}
+
+/* 💓 HEARTBEAT */
+@keyframes heartbeat{
+  0%{ transform:scale(1); }
+  25%{ transform:scale(1.05); }
+  40%{ transform:scale(0.98); }
+  60%{ transform:scale(1.05); }
+  100%{ transform:scale(1); }
+}
+
+/* CENTER HEART */
+.heart-center{
+  font-size:38px;
+  animation:pulse 1.2s infinite;
+  text-shadow:0 0 20px #ff4d6d,0 0 40px #ff4d6d;
+  z-index:2;
+}
+
+/* TEXT */
+.text{
+  font-size:18px;
+  line-height:1.6;
+  max-width:420px;
+  opacity:0;
+  animation:textFade 3s ease forwards;
+  animation-delay:2s;
+}
+
+/* COLOR TEXT */
+.colorful{
+  background: linear-gradient(45deg,#ff4d6d,#ff9a9e,#ffd6e0,#fff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:20px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff4d6d;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+/* 💖 FLOAT HEARTS */
+.softHeart{
+  position:absolute;
+  color:#ff6b81;
+  opacity:0.6;
+  animation:floatHeart linear infinite;
+}
+
+@keyframes floatHeart{
+  0%{transform:translateY(0); opacity:0;}
+  20%{opacity:0.7;}
+  100%{transform:translateY(-100vh); opacity:0;}
+}
+
+/* ✨ PARTICLES */
+.particle{
+  position:absolute;
+  border-radius:50%;
+  background: radial-gradient(circle,#fff,#ff4d6d,transparent);
+  opacity:0.6;
+  animation:floatParticle linear infinite;
+}
+
+@keyframes floatParticle{
+  0%{transform:translateY(40px); opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-60px); opacity:0;}
+}
+
+/* ANIMATIONS */
+@keyframes pulse{
+  50%{transform:scale(1.3);}
+}
+
+@keyframes float{
+  50%{transform:translateY(-10px);}
+}
+
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-20px);}
+  to{opacity:1;}
+}
+
+@keyframes textFade{
+  to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="gehrahua.mp3"></audio>
+
+
+<div class="container">
+
+  <div class="title">Just Us ❤️</div>
+
+  <div class="images">
+    <div class="particlesBox" id="particlesBox"></div>
+
+    <div class="imgBox">
+      <img src="me.jpg">
+    </div>
+
+    <div class="heart-center">❤️</div>
+
+    <div class="imgBox">
+      <img src="her.jpg">
+    </div>
+  </div>
+
+  <div class="text colorful">
+We are not in one photo… ❤️<br>
+But in real life… we already are.<br><br>
+And maybe one day… ✨<br>
+This distance will disappear…<br><br>
+And turn into one frame…<br>
+Just you ❤️ and me.
+  </div>
+
+  <button class="btn" onclick="finish()">Forever 💝</button>
+<a href="page4.html"><button>⬅️ Back</button></a>
+<a href="page6.html"><button>Next ❤️</button></a>
+</div>
+
+<script>
+
+/* 💖 BACKGROUND HEARTS */
+for(let i=0;i<50;i++){
+  let h=document.createElement("div");
+  h.className="softHeart";
+  h.innerHTML="💖";
+
+  h.style.left=Math.random()*100+"%";
+  h.style.bottom="-20px";
+  h.style.fontSize=(10+Math.random()*15)+"px";
+  h.style.animationDuration=(4+Math.random()*6)+"s";
+  h.style.animationDelay=Math.random()*5+"s";
+
+  document.body.appendChild(h);
+}
+
+/* ✨ PARTICLES BEHIND IMAGES */
+for(let i=0;i<50;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+
+  p.style.left=Math.random()*100+"%";
+  p.style.top=Math.random()*100+"%";
+  p.style.animationDuration=(2+Math.random()*3)+"s";
+
+  let size=3+Math.random()*6;
+  p.style.width=size+"px";
+  p.style.height=size+"px";
+
+  document.getElementById("particlesBox").appendChild(p);
+}
+
+/* 🎹 MUSIC AUTOPLAY */
+window.onload = () => {
+  const m = document.getElementById("music");
+
+  const playMusic = () => {
+    m.currentTime = 0;
+    m.play().catch(()=>{});
+  };
+
+  // try auto
+  playMusic();
+
+  // fallback → ANY click will start it
+  document.body.addEventListener("click", playMusic, { once:true });
+};
+
+/* BUTTON */
+function finish(){
+  alert("You & Me... Always ❤️");
+}
+
+</script>
+
+</body>
+</html>
